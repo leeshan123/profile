@@ -2,7 +2,7 @@
 
 > 문제를 끝까지 파고들고, 배운 것을 코드로 남기는 개발자입니다.
 
-[Portfolio](https://leeshan123.github.io/profile/) · [Email](mailto:leeshan123@Naver.com) · [Blog](https://velog.io/@leeshan123/posts) · [GitHub](https://github.com/leeshan123)
+[Portfolio](https://leeshan123.github.io/profile/) · [Email](mailto:leeshan123@Naver.com) · [Blog](https://leeshan.tistory.com/) · [GitHub](https://github.com/leeshan123)
 
 ## 1. About Me
 
@@ -14,7 +14,7 @@
 | --- | --- |
 | 이름 | 이승환 |
 | Email | [leeshan123@Naver.com](mailto:leeshan123@Naver.com) |
-| Blog | [velog.io/@leeshan123](https://velog.io/@leeshan123/posts) |
+| Blog | [leeshan.tistory.com](https://leeshan.tistory.com/) |
 | GitHub | [github.com/leeshan123](https://github.com/leeshan123) |
 | Portfolio | [leeshan123.github.io/profile](https://leeshan123.github.io/profile/) |
 
@@ -31,14 +31,21 @@
 
 ### 3.1. 안성포털
 
-대민 포털을 유지보수하고 고도화하며 데이터 무결성, 외부 연계, 보안 문제를 다뤘습니다.
+대민 포털을 운영하며 인증 연계, DB 인스턴스 중단, 외부 API 지연을 로그와 요청 흐름으로 추적하고 서비스 안정성을 개선했습니다.
 
-- 배리어프리 시설 정보의 사용자·관리자 화면과 Excel 관리 기능을 구현했습니다.
-- Excel 전체 재등록 방식을 기존 데이터와 비교한 변경 항목만 반영하도록 개선해 기존 콘텐츠를 보존했습니다.
-- 외부 연계 오류를 요청 구간별로 나누어 확인하고 담당자와 공유할 수 있는 근거를 정리했습니다.
-- 웹 에디터의 정상 서식은 유지하면서 게시판 유형에 맞게 입력·출력 검증을 강화했습니다.
+- **모바일 신분증 연계 안정화**
 
-`Java` `Spring` `MyBatis` `Oracle` `JavaScript` `Excel`
+  브라우저 → 웹 서버 → WAS → SP → 콜백 흐름을 나누고 노드별 로그·설정·프로세스를 비교했습니다. 주 센터 전환 후에도 남아 있던 `/etc/hosts`의 임시 SP 매핑을 수정하고, 각 WAS에서 인증이 정상 동작하는지 확인했습니다.
+
+- **ASDB 인스턴스 중단 및 물리 메모리 장애 대응**
+
+  메인 포털의 HTTP 500 오류에서 양쪽 WAS에 공통으로 발생한 `ORA-12505`를 확인하고, 리스너는 정상이지만 DB 인스턴스 프로세스가 사라진 상태를 확인했습니다. 재기동 약 5분 후 다시 중단되는 현상과 OS의 메모리 손상 로그로 물리 메모리 장애를 파악했습니다. 반복 재기동을 중단하고 장애 근거를 인프라 담당자에게 전달한 뒤 서비스 복구를 확인했습니다.
+
+- **외부 API 대기로 인한 요청 스레드 장기 점유 해소**
+
+  Jennifer에서 일부 외부 API 갱신 요청이 18시간 이상 이어지는 현상을 확인하고, 연결·읽기 타임아웃이 없는 호출을 찾아 각각 5초·15초로 제한했습니다. 2xx 이외 응답을 오류로 처리하고, `try-with-resources`로 Reader를 닫고 `finally`에서 연결을 해제하도록 개선했습니다. 이후 1주일간 모니터링하며 동일 현상이 재발하지 않음을 확인했습니다.
+
+`Java` `Spring` `Oracle` `Resin` `Linux` `HTTP API` `Jennifer`
 
 ### 3.2. 온통청년
 

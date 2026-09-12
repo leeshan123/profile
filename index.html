@@ -52,8 +52,8 @@
               <a href="mailto:leeshan123@Naver.com">
                 <span>Email</span><strong>leeshan123@Naver.com</strong><i aria-hidden="true">↗</i>
               </a>
-              <a href="https://velog.io/@leeshan123/posts" target="_blank" rel="noopener noreferrer" aria-label="이승환의 Velog 블로그 새 탭에서 보기">
-                <span>Blog</span><strong>velog.io/@leeshan123</strong><i aria-hidden="true">↗</i>
+              <a href="https://leeshan.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="이승환의 티스토리 블로그 새 탭에서 보기">
+                <span>Blog</span><strong>leeshan.tistory.com</strong><i aria-hidden="true">↗</i>
               </a>
               <a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer" aria-label="이승환의 GitHub 프로필 새 탭에서 보기">
                 <span>GitHub</span><strong>github.com/leeshan123</strong><i aria-hidden="true">↗</i>
@@ -142,19 +142,27 @@
                 <div class="project-meta">
                   <p class="project-type">실무 프로젝트</p>
                   <h3>안성포털</h3>
-                  <p class="project-description">대민 포털 유지보수·고도화</p>
+                  <p class="project-description">대민 포털 운영·장애 대응</p>
                 </div>
               </header>
               <div class="experience-body">
-                <p class="experience-lead">기존 데이터를 지키면서 사용자 기능과 운영 안정성을 함께 개선했습니다.</p>
-                <ul class="work-list">
-                  <li>배리어프리 시설 정보의 사용자·관리자 화면과 Excel 관리 기능을 구현했습니다.</li>
-                  <li>Excel 전체 재등록 방식을 기존 데이터와 비교한 변경 항목만 반영하도록 개선해 기존 콘텐츠를 보존했습니다.</li>
-                  <li>외부 연계 오류를 요청 구간별로 나누어 확인하고 담당자와 공유할 수 있는 근거를 정리했습니다.</li>
-                  <li>웹 에디터의 정상 서식은 유지하면서 게시판 유형에 맞게 입력·출력 검증을 강화했습니다.</li>
+                <p class="experience-lead">인증 요청부터 WAS·DB·OS 로그까지 추적하며 서비스 장애의 원인을 좁히고 운영 안정성을 높였습니다.</p>
+                <ul class="work-list work-list-detailed">
+                  <li>
+                    <h4>모바일 신분증 연계 안정화</h4>
+                    <p>브라우저부터 외부 인증 서버와 콜백까지 요청 흐름을 분석하고, WAS별 로그·프로세스·설정을 비교했습니다. 인증 서버의 주센터 전환 시 hosts에 남아 있던 임시 서버 매핑을 수정하고, 각 WAS의 인증 동작을 확인해 연계 전환을 지원했습니다.</p>
+                  </li>
+                  <li>
+                    <h4>ASDB 인스턴스 중단 및 물리 메모리 장애 대응</h4>
+                    <p>홈페이지 전면 500 장애에서 WAS의 공통 ORA-12505 오류를 추적해, 리스너는 정상이나 DB 인스턴스가 중단된 상태임을 확인했습니다. 재기동 약 5분 후 다시 종료되자 OS 로그로 물리 메모리 장애를 파악했습니다. 반복 기동을 중단하고 근거와 조치 내역을 인프라팀에 이관한 뒤 서비스 정상화를 확인했습니다.</p>
+                  </li>
+                  <li>
+                    <h4>외부 API 대기로 인한 요청 스레드 장기 점유 해소</h4>
+                    <p>Jennifer에서 일부 API 갱신 요청이 18시간 이상 누적되는 현상을 확인하고, 스택과 통신 코드로 타임아웃 없는 외부 I/O 대기를 원인으로 특정했습니다. 연결 5초·읽기 15초 타임아웃, 비정상 HTTP 응답 처리, 예외 시 자원 해제를 적용했습니다. 운영 반영 후 1주간 같은 요청의 장기 실행·누적이 재발하지 않았습니다.</p>
+                  </li>
                 </ul>
                 <ul class="tech-tags" aria-label="안성포털 사용 기술">
-                  <li>Java</li><li>Spring</li><li>MyBatis</li><li>Oracle</li><li>JavaScript</li><li>Excel</li>
+                  <li>Java</li><li>Spring</li><li>Oracle</li><li>Resin</li><li>Linux</li><li>HTTP API</li><li>Jennifer</li>
                 </ul>
               </div>
             </article>
@@ -425,7 +433,7 @@
           </div>
           <div class="footer-contact">
             <a href="mailto:leeshan123@Naver.com">leeshan123@Naver.com <span aria-hidden="true">↗</span></a>
-            <a href="https://velog.io/@leeshan123/posts" target="_blank" rel="noopener noreferrer" aria-label="이승환의 Velog 블로그 새 탭에서 보기">Blog <span aria-hidden="true">↗</span></a>
+            <a href="https://leeshan.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="이승환의 티스토리 블로그 새 탭에서 보기">Blog <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer" aria-label="이승환의 GitHub 프로필 새 탭에서 보기">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>

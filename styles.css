@@ -802,6 +802,23 @@ h3 {
   width: 5px;
 }
 
+.work-list-detailed {
+  gap: 22px;
+}
+
+.work-list-detailed h4 {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 7px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.work-list-detailed p {
+  margin: 0;
+}
+
 .tech-tags {
   display: flex;
   flex-wrap: wrap;

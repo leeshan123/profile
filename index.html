@@ -197,12 +197,20 @@
               </header>
               <div class="experience-body">
                 <div class="result-note"><strong>3.5초 → 2.2초</strong><span>메인페이지 로딩 시간 약 37% 개선</span></div>
-                <p class="experience-lead">화면부터 DB와 서비스 호출까지 따라가며 병목과 운영 문제를 해결했습니다.</p>
-                <ul class="work-list">
-                  <li>사용하지 않는 프론트엔드 자원과 불필요한 조회, 반복되는 동기 호출을 찾아 줄였습니다.</li>
-                  <li>다중 인스턴스에서 로그인 상태가 일치하지 않는 원인을 분석하고 공유 저장소 기반으로 개선했습니다.</li>
-                  <li>외부 연계 장애가 발생했을 때 영향 범위를 나누어 확인하고 서비스 연속성 확보에 기여했습니다.</li>
-                  <li>병목과 부하를 다이어그램과 비유로 설명해 기획자·PM과 구현 방향을 조율했습니다.</li>
+                <p class="experience-lead">MSA·다중 서버 환경에서 성능 병목과 인증 장애를 분석하고, 일관된 로그인 상태를 유지하도록 개선했습니다.</p>
+                <ul class="work-list work-list-detailed">
+                  <li>
+                    <h4>메인페이지 로딩 시간 약 37% 개선</h4>
+                    <p>사용하지 않는 CSS·JavaScript와 불필요한 DB 조회를 줄인 뒤, 사용자 ID를 이름으로 변환하는 AOP가 메인페이지 요청에서도 60회 이상의 동기 HTTP 호출을 발생시키는 것을 확인했습니다. 메인페이지 API에서 해당 로직을 제외해 최대 로딩 시간을 3.5초에서 2.2초로 단축했습니다.</p>
+                  </li>
+                  <li>
+                    <h4>외부 인증 장애 대응과 서비스 연속성 확보</h4>
+                    <p>국가정보자원관리원 화재로 정부 인증 로그인이 중단되자 외부 API와 장애 범위를 파악하고, 영향이 확산되지 않도록 관련 기능을 비활성화했습니다. 기존 인증 로직을 검토해 임시 대체 로그인 경로의 설계·구현에 참여했으며, 장애 복구 후 데이터 안정화와 기능의 순차 복구를 지원했습니다.</p>
+                  </li>
+                  <li>
+                    <h4>Redis 기반 다중 서버 중복 로그인 차단</h4>
+                    <p>서버별 세션만으로 로그인 상태를 관리하던 초기 구현에서 요청이 다른 서버로 전달되면 중복 로그인을 차단하지 못했습니다. 약 2주간 인증 가이드·운영 로그·기존 코드를 분석한 뒤 Redis와 세션을 연계해 공통 로그인 상태를 검증하도록 개선했습니다. 어느 서버에서도 일관된 기준으로 중복 로그인을 차단할 수 있게 했습니다.</p>
+                  </li>
                 </ul>
                 <ul class="tech-tags" aria-label="온통청년 사용 기술">
                   <li>Java</li><li>Spring</li><li>Redis</li><li>SQL</li><li>HTTP API</li><li>JavaScript</li>
@@ -285,17 +293,27 @@
                 <div class="project-meta">
                   <p class="project-type">실무 프로젝트</p>
                   <h3>본인확인<wbr>지원포털</h3>
-                  <p class="project-description">사이트 배포·협업</p>
+                  <p class="project-description">외부 개발사 협업·서비스 연계 배포</p>
                 </div>
               </header>
               <div class="experience-body">
-                <p class="experience-lead">관련 담당자들과 배포 조건을 조율하고, 포트 포워딩 방식으로 사이트를 배포했습니다.</p>
-                <ul class="work-list">
-                  <li>협업 과정에서 필요한 배포 범위와 확인 항목을 정리했습니다.</li>
-                  <li>사이트 공개 후 접속과 주요 화면 동작을 함께 확인했습니다.</li>
+                <p class="experience-lead">배포 산출물의 실행 조건을 검증하고, 기존 포털과 분리된 Spring Boot 애플리케이션을 연계·배포했습니다.</p>
+                <ul class="work-list work-list-detailed">
+                  <li>
+                    <h4>배포 산출물 검증과 외부 개발사 협업</h4>
+                    <p>배포 가이드와 전달받은 WAR의 패키징·실행 구조를 분석해 외부 개발사와 배포 방식을 구체화했습니다. 로컬 기동 테스트에서 log4jdbc 의존성 누락으로 DataSource 생성이 실패하는 문제를 발견하고, 오류 원인과 필요한 라이브러리를 정리해 수정된 산출물을 요청했습니다.</p>
+                  </li>
+                  <li>
+                    <h4>독립 Spring Boot 인스턴스로 배포 영향 분리</h4>
+                    <p>신규 개발지원센터가 기존 외장 Tomcat의 자원과 배포 주기에 종속되지 않도록 별도의 Spring Boot 프로세스로 구성했습니다. 시작·종료 스크립트와 PID 관리, 환경별 Profile·외부 설정을 적용하고 프로세스·포트·로그로 정상 기동을 검증해 독립적인 배포·재기동이 가능하도록 했습니다.</p>
+                  </li>
+                  <li>
+                    <h4>Apache 리버스 프록시로 서비스 경로 연계</h4>
+                    <p>신규 서비스 경로를 기존 mod_jk 매핑에서 제외하고, ProxyPass·ProxyPassReverse로 해당 요청만 Spring Boot에 전달했습니다. 나머지 요청은 기존 Tomcat으로 유지해 동일한 도메인에서 두 서비스를 연계하면서, 신규 서비스의 변경이 기존 포털에 미치는 영향을 줄였습니다.</p>
+                  </li>
                 </ul>
-                <ul class="tech-tags" aria-label="본인확인지원포털 경험 키워드">
-                  <li>Collaboration</li><li>Port Forwarding</li><li>Deployment</li>
+                <ul class="tech-tags" aria-label="본인확인지원포털 사용 기술">
+                  <li>Java</li><li>Spring Boot</li><li>Apache</li><li>Tomcat</li><li>Linux</li><li>Shell</li><li>Reverse Proxy</li>
                 </ul>
               </div>
             </article>

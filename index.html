@@ -1,471 +1,133 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="문제를 끝까지 파고들고 배운 것을 코드로 남기는 Java·Spring 개발자 이승환의 포트폴리오입니다.">
-    <meta name="theme-color" content="#f7f5ef">
-    <meta property="og:title" content="이승환 | Java·Spring 개발자 포트폴리오">
-    <meta property="og:description" content="프로젝트 경험, 공개 학습 실습, 꾸준한 학습 과정을 담은 개발자 이승환의 포트폴리오입니다.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://leeshan123.github.io/profile/">
-    <link rel="canonical" href="https://leeshan123.github.io/profile/">
-    <title>이승환 | Java·Spring 개발자 포트폴리오</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#main">본문 바로가기</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Java·Spring 백엔드 개발자 이승환. 공공 서비스 재구축, 메인페이지 성능 개선, 신청 장애 진단, 다중 서버 운영과 독립 학습 실험을 소개합니다.">
+  <meta name="theme-color" content="#f6f7fa">
+  <meta property="og:title" content="이승환 | Java·Spring 백엔드 개발자">
+  <meta property="og:description" content="서비스를 만들고, 운영의 문제를 끝까지 추적합니다. 직접 개발하고 검증한 실무 사례와 학습 기록입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://leeshan123.github.io/profile/">
+  <link rel="canonical" href="https://leeshan123.github.io/profile/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261212">
+  <title>이승환 | Java·Spring 백엔드 개발자</title>
+  <script src="script.js?v=20261212" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#about" aria-label="이승환 포트폴리오 처음으로"><span class="brand-mark" aria-hidden="true">S<span>.</span></span><span>이승환<small>BACKEND DEVELOPER</small></span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#case-studies">대표 사례</a><a href="#experience">개발·운영</a><a href="#projects">학습·기술</a><a href="#contact">연락</a>
+      </nav>
+      <button class="button button-small button-outline print-button" type="button" data-print>PDF로 저장 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
 
-    <header class="site-header" data-elevated="false">
-      <div class="header-inner">
-        <a class="brand" href="#about" aria-label="이승환 포트폴리오 소개로 이동">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>이승환</span>
-          <small>Backend Developer</small>
-        </a>
-        <nav class="nav" aria-label="주요 메뉴">
-          <a href="#about">소개</a>
-          <a href="#numbers">숫자</a>
-          <a href="#experience">경험</a>
-          <a href="#projects">실습</a>
-          <a href="#learning">학습</a>
-          <a href="#skills">기술</a>
-        </nav>
+  <main id="main" tabindex="-1">
+    <section class="hero container" id="about" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> JAVA · SPRING · BACKEND</p>
+        <p class="hero-name">백엔드 개발자 <strong>이승환</strong>입니다.</p>
+        <h1 id="hero-title">서비스를 만들고, <br>운영의 문제를 <br><em>끝까지 추적합니다.</em></h1>
+        <p class="hero-description">Java·Spring 기반 서비스를 개발하고, <br class="desktop-break"> MSA·다중 서버·외부 연계 환경에서 <br class="desktop-break"> 코드부터 DB·WAS·네트워크까지 원인을 확인합니다.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#case-studies">대표 사례 살펴보기 <span aria-hidden="true">↓</span></a><a class="button button-text" href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a></div>
+        <a class="hero-email" href="mailto:leeshan123@Naver.com">leeshan123@Naver.com <span aria-hidden="true">↗</span></a>
       </div>
-    </header>
+      <aside class="approach-panel" aria-labelledby="approach-title">
+        <div class="panel-topline"><span>HOW I WORK</span><span class="panel-symbol" aria-hidden="true">↳</span></div>
+        <h2 id="approach-title">기능의 동작부터 <br>실패하는 지점까지.</h2>
+        <p class="panel-description">현상을 확인하고, 근거로 범위를 좁힙니다.</p>
+        <ol class="approach-list">
+          <li><span class="approach-index">01</span><div><strong>Application</strong><p>요청 흐름 · 진입 로그 · 예외 처리</p></div><span class="approach-label">CODE</span></li>
+          <li><span class="approach-index">02</span><div><strong>Database</strong><p>조회 병목 · 저장 결과 · 데이터 무결성</p></div><span class="approach-label">DATA</span></li>
+          <li><span class="approach-index">03</span><div><strong>Runtime</strong><p>WAS 상태 · 스레드 · 프로세스</p></div><span class="approach-label">WAS</span></li>
+          <li><span class="approach-index">04</span><div><strong>Network</strong><p>HTTP 응답 · DNS · 외부 연계</p></div><span class="approach-label">HTTP</span></li>
+        </ol>
+        <div class="panel-footer"><span>확인 가능한 근거</span><span aria-hidden="true">→</span><span>조치와 검증</span></div>
+      </aside>
+    </section>
 
-    <main id="main" tabindex="-1">
-      <section class="hero" id="about" aria-labelledby="hero-title">
-        <div class="hero-shape hero-shape-one" aria-hidden="true"></div>
-        <div class="hero-shape hero-shape-two" aria-hidden="true"></div>
-        <div class="container hero-layout">
-          <div class="hero-copy" data-reveal>
-            <p class="eyebrow">ABOUT ME</p>
-            <p class="hello">안녕하세요, Java·Spring 개발자 이승환입니다.</p>
-            <h1 id="hero-title">문제를 끝까지 파고드는<br><span>개발자, 이승환입니다.</span></h1>
-            <p class="hero-description">
-              기능이 동작하는 데서 멈추지 않고 왜 느리고 왜 실패하는지 확인합니다.
-              로그와 요청 흐름으로 원인을 좁히고, 개선은 수치로 남기며,
-              새로 배운 내용은 작은 코드로 다시 만들어 봅니다.
-            </p>
-            <div class="contact-links" aria-label="연락처와 외부 링크">
-              <a href="mailto:leeshan123@Naver.com">
-                <span>Email</span><strong>leeshan123@Naver.com</strong><i aria-hidden="true">↗</i>
-              </a>
-              <a href="https://leeshan.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="이승환의 티스토리 블로그 새 탭에서 보기">
-                <span>Blog</span><strong>leeshan.tistory.com</strong><i aria-hidden="true">↗</i>
-              </a>
-              <a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer" aria-label="이승환의 GitHub 프로필 새 탭에서 보기">
-                <span>GitHub</span><strong>github.com/leeshan123</strong><i aria-hidden="true">↗</i>
-              </a>
+    <section class="evidence-strip container" id="numbers" aria-label="주요 경험 요약">
+      <a href="#case-performance" class="evidence-item"><span class="evidence-value">37<small>%</small></span><span><strong>메인페이지 로딩 개선</strong><small>최대 3.5초 → 2.2초 · 온통청년</small></span><span class="evidence-arrow" aria-hidden="true">↗</span></a>
+      <a href="#experience-movie" class="evidence-item"><span class="evidence-value"><small>약 </small>20<small>만 건</small></span><span><strong>영화·영화인 데이터 수집</strong><small>외부 API 수집·통합 · 4인 팀 프로젝트</small></span><span class="evidence-arrow" aria-hidden="true">↗</span></a>
+      <a href="#experience-anseong" class="evidence-item"><span class="evidence-value">3<small>대 WAS</small></span><span><strong>다중 서버 운영 경험</strong><small>노드별 로그·프로세스·설정 비교</small></span><span class="evidence-arrow" aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="section container" id="case-studies" aria-labelledby="cases-title">
+      <div class="section-heading"><div><p class="eyebrow">SELECTED CASE STUDIES</p><h2 id="cases-title">문제와 해결을, <br>구체적인 근거로.</h2></div><p>직접 맡은 일과 판단 과정, <br>확인한 결과를 중심으로 정리했습니다.</p></div>
+      <div class="case-list">
+        <article class="case-card" id="case-performance" aria-labelledby="performance-title">
+          <header class="case-top"><span class="case-number">01 / PERFORMANCE</span><span class="case-context">온통청년 <span>실무</span></span></header>
+          <div class="case-layout">
+            <div class="case-story"><h3 id="performance-title">메인페이지 로딩을 <br>3.5초에서 2.2초로.</h3><p class="case-intro">화면 리소스부터 서비스 간 HTTP 호출까지, <br class="desktop-break"> 전체 요청 흐름에서 병목을 찾았습니다.</p>
+              <dl class="case-facts"><div><dt>문제</dt><dd>메인페이지 개편 이후 최대 3.5초의 로딩 지연이 발생했습니다.</dd></div><div><dt>판단과 조치</dt><dd>불필요한 CSS·JavaScript와 DB 조회를 정리한 뒤, 사용자 ID를 이름으로 바꾸는 AOP에서 60회 이상의 동기 HTTP 호출이 발생하는 것을 확인했습니다. 메인페이지 API에서 해당 변환을 제외했습니다.</dd></div><div><dt>확인한 결과</dt><dd>메인페이지 최대 로딩 시간을 <strong>3.5초에서 2.2초로 약 37% 단축</strong>했습니다.</dd></div></dl>
+              <ul class="tags" aria-label="관련 기술"><li>Java · Spring</li><li>MSA</li><li>AOP</li><li>HTTP</li><li>SQL</li></ul>
             </div>
+            <figure class="comparison-panel"><figcaption>메인페이지 로딩 시간<span>개선 전후 측정 결과</span></figcaption><div class="comparison-row"><div><span>개선 전</span><strong>3.5<span>초</span></strong></div><div class="bar-track"><div class="bar bar-before"></div></div></div><div class="comparison-row"><div><span>개선 후</span><strong>2.2<span>초</span></strong></div><div class="bar-track"><div class="bar bar-after"></div></div></div><div class="comparison-result"><strong>약 37%<span>개선</span></strong><p>불필요한 데이터 조회와 <br>동기 호출을 함께 제거했습니다.</p></div></figure>
           </div>
+          <details class="case-detail"><summary>분석 과정과 맡은 역할 <span aria-hidden="true">+</span></summary><div class="detail-content"><p>프론트엔드 리소스, DB 쿼리, 서비스 간 통신을 순서대로 확인하고 직접 수정했습니다. 리소스와 조회 범위를 줄인 뒤에도 남은 지연을 추적한 결과, 메인페이지에 불필요한 사용자명 변환 로직이 일괄 적용되고 있음을 발견했습니다.</p><p>불필요한 변환을 해당 API에서 제외하는 방식으로 변경 범위를 정하고, 로딩 시간을 다시 확인했습니다. 화면의 지연을 하나의 쿼리나 파일만의 문제로 한정하지 않고 요청 전체를 분석한 경험입니다.</p></div></details>
+        </article>
 
-          <aside class="intro-card" aria-label="이승환의 개발 방식" data-reveal>
-            <div class="avatar" aria-hidden="true">
-              <span>LSH</span>
+        <article class="case-card" id="case-diagnostics" aria-labelledby="diagnostics-title">
+          <header class="case-top"><span class="case-number">02 / TROUBLESHOOTING</span><span class="case-context">안성시청 · 카드수수료 지원 사업 <span>실무</span></span></header>
+          <div class="case-layout">
+            <div class="case-story"><h3 id="diagnostics-title">서버 로그에 남지 않던 <br>신청 실패를 추적하다.</h3><p class="case-intro">화면의 실패 정보를 수집하는 진단 경로를 만들고, <br class="desktop-break"> 403 응답을 근거로 인프라팀과 해결했습니다.</p>
+              <dl class="case-facts"><div><dt>문제</dt><dd>일부 신청은 저장됐지만 간헐적으로 제출에 실패했습니다. 로컬에서 재현되지 않았고, 기존 운영 로그에서도 원인을 찾기 어려웠습니다.</dd></div><div><dt>판단과 조치</dt><dd>서비스·컨트롤러 진입 로그와 웹 서버의 GET·POST 기록을 대조했습니다. 화면단의 요청 실패 정보를 별도 진단용 컨트롤러에 기록하도록 구현해 <strong>HTTP 403 응답</strong>을 확보했습니다.</dd></div><div><dt>확인한 결과</dt><dd>문제 경로와 근거를 인프라팀에 전달해 <strong>신청 기능을 정상화</strong>했습니다. 이 진단 경험을 환경교육센터의 유사한 신청 오류에도 적용해 해결했습니다.</dd></div></dl>
+              <ul class="tags" aria-label="핵심 역량"><li>요청 경로 분석</li><li>진단 로그 구현</li><li>HTTP 403</li><li>인프라 협업</li></ul>
             </div>
-            <div class="intro-card-title">
-              <span>제가 일하는 방식</span>
-              <strong>차근차근 이해하고,<br>확인할 수 있게 남깁니다.</strong>
+            <aside class="trace-panel" aria-labelledby="trace-title"><p class="panel-topline">EVIDENCE, THEN ACTION</p><h4 id="trace-title">확인한 증거를 연결했습니다.</h4><ol class="trace-list"><li><span class="trace-dot" aria-hidden="true"></span><div><strong>DB 저장 결과</strong><p>일부 신청 정상 저장</p></div><span class="trace-state">확인</span></li><li><span class="trace-dot" aria-hidden="true"></span><div><strong>서비스 · 컨트롤러</strong><p>추가한 진입 로그 미기록</p></div><span class="trace-state">추적</span></li><li><span class="trace-dot" aria-hidden="true"></span><div><strong>웹 서버 요청 기록</strong><p>GET 기록 · 제출 POST 미기록</p></div><span class="trace-state">비교</span></li><li class="trace-highlight"><span class="trace-dot" aria-hidden="true"></span><div><strong>화면 오류 수집</strong><p>별도 진단 컨트롤러로 기록</p></div><span class="trace-status">403</span></li></ol><p class="trace-result">근거 전달 <span aria-hidden="true">→</span> 인프라팀 협업 <span aria-hidden="true">→</span> 정상화</p></aside>
+          </div>
+          <details class="case-detail"><summary>기존 로그의 빈틈을 보완한 과정 <span aria-hidden="true">+</span></summary><div class="detail-content"><p>서비스단에 로그를 추가한 뒤 다음 날 확인했지만 기록이 없었고, 컨트롤러에도 같은 현상이 나타났습니다. 확인한 웹 서버 로그에는 신청 화면 관련 GET 요청이 약 20건 있었으나 제출용 POST 기록은 없어, 업무 컨트롤러에 도달하기 전의 요청 처리 구간으로 조사 범위를 좁혔습니다.</p><p>신청 화면에서 수집한 실패 정보를 별도의 진단용 컨트롤러로 전달해 WAS 로그에 남겼습니다. 이 경로에서 확보한 403 응답과 요청 기록을 인프라팀에 전달했습니다. 직접 수행한 범위는 진단 로그·오류 수집 구현과 근거 분석이며, 인프라 조치는 담당 팀과 협업했습니다.</p></div></details>
+        </article>
+
+        <article class="case-card" id="case-ecoedu" aria-labelledby="ecoedu-title">
+          <header class="case-top"><span class="case-number">03 / SERVICE DEVELOPMENT</span><span class="case-context">안성시청 · 안성환경교육센터 <span>실무</span></span></header>
+          <div class="case-layout">
+            <div class="case-story"><h3 id="ecoedu-title">일정 확인과 프로그램 탐색을 <br>연결한 서비스 재구축.</h3><p class="case-intro">캘린더와 정기·개인·단체 프로그램 기능을 개발하고, <br class="desktop-break"> 이용 목적에 맞는 조회 경로를 구성했습니다.</p>
+              <dl class="case-facts"><div><dt>맡은 일</dt><dd>안성환경교육센터 홈페이지의 캘린더와 정기·개인·단체 프로그램 기능 재구축을 수행했습니다.</dd></div><div><dt>구현 내용</dt><dd>월 이동·날짜별 안내·휴관일 표시, 접수 상태와 제목·내용 검색, 단체 대상별 분류와 신청내역 조회의 본인 인증 진입 경로를 구성했습니다.</dd></div><div><dt>제공한 기능</dt><dd>이용자가 <strong>월별 일정과 교육 유형에 따라 프로그램을 탐색</strong>할 수 있게 했습니다. 운영 중 발생한 유사 신청 오류에도 앞선 장애 진단 경험을 적용했습니다.</dd></div></dl>
+              <a class="inline-link" href="https://www.anseong.go.kr/deptPortal/ecoedu/main.do" target="_blank" rel="noopener noreferrer">운영 서비스 보기 <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a>
             </div>
-            <ul class="intro-points">
-              <li><span>01</span><p><strong>원인</strong>로그와 호출 구간을 따라 최초 원인을 찾습니다.</p></li>
-              <li><span>02</span><p><strong>근거</strong>개선 전후를 측정하고 팀이 이해할 수 있게 설명합니다.</p></li>
-              <li><span>03</span><p><strong>학습</strong>궁금했던 동작을 독립된 실습으로 다시 검증합니다.</p></li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section numbers-section" id="numbers" aria-labelledby="numbers-title">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow">IN NUMBERS</p>
-            <h2 id="numbers-title">경험을 숫자로 설명합니다</h2>
-            <p>제가 직접 다룬 프로젝트에서 확인한 변화와 학습 기록입니다.</p>
+            <aside class="feature-panel" aria-labelledby="feature-title"><p class="panel-topline">BUILT FOR THE USER</p><h4 id="feature-title">이용 목적에 맞춘 세 가지 기능</h4><div class="feature-row"><span class="feature-icon" aria-hidden="true">01</span><div><h5>월별 캘린더</h5><p>월 이동 · 날짜별 상세 안내 <br>정기·공휴일 휴관 정보</p></div></div><div class="feature-row"><span class="feature-icon" aria-hidden="true">02</span><div><h5>정기·개인 프로그램</h5><p>접수 상태 · 제목·내용 검색 <br>조회 결과와 표시 건수 선택</p></div></div><div class="feature-row"><span class="feature-icon" aria-hidden="true">03</span><div><h5>단체 프로그램</h5><p>대상별 분류 · 키워드 검색 <br>신청내역 조회 진입</p></div></div><p class="feature-note">안성시청 포털 내 서비스 개발 경험</p></aside>
           </div>
-          <dl class="number-grid">
-            <div class="number-card" data-reveal>
-              <dt>37<small>%</small></dt>
-              <dd><strong>로딩 시간 개선</strong><span>온통청년 메인페이지<br>최대 3.5초 → 2.2초</span></dd>
-            </div>
-            <div class="number-card" data-reveal>
-              <dt>20<small>만</small></dt>
-              <dd><strong>데이터 수집</strong><span>영화 약 13만 건<br>영화인 약 7만 건</span></dd>
-            </div>
-            <div class="number-card" data-reveal>
-              <dt>4<small>개</small></dt>
-              <dd><strong>프로젝트·운영 경험</strong><span>개인 프로젝트부터<br>실무 개발·운영까지</span></dd>
-            </div>
-            <div class="number-card" data-reveal>
-              <dt>3+1<small>개</small></dt>
-              <dd><strong>학습 루틴</strong><span>정기 스터디 3개와<br>상시 개인 실습</span></dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="section experience-section" id="experience" aria-labelledby="experience-title">
-        <div class="container">
-          <div class="section-heading section-heading-row" data-reveal>
-            <div>
-              <p class="eyebrow">EXPERIENCE</p>
-              <h2 id="experience-title">제가 경험한 프로젝트입니다</h2>
-            </div>
-            <p>공개할 수 있는 범위에서 맡은 역할과 해결 과정을 프로젝트별로 정리했습니다.</p>
-          </div>
-
-          <div class="experience-list">
-            <article class="experience-card experience-anseong" data-reveal>
-              <header class="experience-summary">
-                <div class="project-order">01</div>
-                <svg class="project-signature" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
-                  <rect class="signature-canvas" width="360" height="240" rx="18" />
-                  <rect class="signature-panel" x="18" y="18" width="324" height="204" rx="20" />
-                  <circle class="signature-accent" cx="38" cy="38" r="5" />
-                  <circle class="signature-soft" cx="54" cy="38" r="5" />
-                  <circle class="signature-muted" cx="70" cy="38" r="5" />
-                  <path class="signature-rule" d="M18 54h324" />
-                  <rect class="signature-soft" x="36" y="72" width="78" height="126" rx="12" />
-                  <rect class="signature-muted" x="50" y="88" width="48" height="10" rx="5" />
-                  <rect class="signature-muted" x="50" y="110" width="34" height="8" rx="4" />
-                  <rect class="signature-muted" x="50" y="130" width="44" height="8" rx="4" />
-                  <circle class="signature-accent" cx="56" cy="169" r="7" />
-                  <path class="signature-accent-line" d="M67 169h29" />
-                  <rect class="signature-soft" x="132" y="72" width="190" height="30" rx="10" />
-                  <rect class="signature-window" x="132" y="116" width="190" height="82" rx="12" />
-                  <path class="signature-rule" d="M151 138h151M151 158h151M151 178h151" />
-                  <rect class="signature-accent" x="145" y="149" width="8" height="18" rx="4" />
-                  <circle class="signature-accent" cx="291" cy="87" r="8" />
-                </svg>
-                <div class="project-meta">
-                  <p class="project-type">실무 프로젝트</p>
-                  <h3>안성포털</h3>
-                  <p class="project-description">대민 포털 운영·장애 대응</p>
-                </div>
-              </header>
-              <div class="experience-body">
-                <p class="experience-lead">인증 요청부터 WAS·DB·OS 로그까지 추적하며 서비스 장애의 원인을 좁히고 운영 안정성을 높였습니다.</p>
-                <ul class="work-list work-list-detailed">
-                  <li>
-                    <h4>모바일 신분증 연계 안정화</h4>
-                    <p>브라우저부터 외부 인증 서버와 콜백까지 요청 흐름을 분석하고, WAS별 로그·프로세스·설정을 비교했습니다. 인증 서버의 주센터 전환 시 hosts에 남아 있던 임시 서버 매핑을 수정하고, 각 WAS의 인증 동작을 확인해 연계 전환을 지원했습니다.</p>
-                  </li>
-                  <li>
-                    <h4>ASDB 인스턴스 중단 및 물리 메모리 장애 대응</h4>
-                    <p>홈페이지 전면 500 장애에서 WAS의 공통 ORA-12505 오류를 추적해, 리스너는 정상이나 DB 인스턴스가 중단된 상태임을 확인했습니다. 재기동 약 5분 후 다시 종료되자 OS 로그로 물리 메모리 장애를 파악했습니다. 반복 기동을 중단하고 근거와 조치 내역을 인프라팀에 이관한 뒤 서비스 정상화를 확인했습니다.</p>
-                  </li>
-                  <li>
-                    <h4>외부 API 대기로 인한 요청 스레드 장기 점유 해소</h4>
-                    <p>Jennifer에서 일부 API 갱신 요청이 18시간 이상 누적되는 현상을 확인하고, 스택과 통신 코드로 타임아웃 없는 외부 I/O 대기를 원인으로 특정했습니다. 연결 5초·읽기 15초 타임아웃, 비정상 HTTP 응답 처리, 예외 시 자원 해제를 적용했습니다. 운영 반영 후 1주간 같은 요청의 장기 실행·누적이 재발하지 않았습니다.</p>
-                  </li>
-                </ul>
-                <ul class="tech-tags" aria-label="안성포털 사용 기술">
-                  <li>Java</li><li>Spring</li><li>Oracle</li><li>Resin</li><li>Linux</li><li>HTTP API</li><li>Jennifer</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="experience-card experience-youth" data-reveal>
-              <header class="experience-summary">
-                <div class="project-order">02</div>
-                <svg class="project-signature" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
-                  <rect class="signature-canvas" width="360" height="240" rx="18" />
-                  <rect class="signature-panel" x="18" y="18" width="324" height="204" rx="20" />
-                  <circle class="signature-accent" cx="38" cy="38" r="5" />
-                  <circle class="signature-soft" cx="54" cy="38" r="5" />
-                  <circle class="signature-muted" cx="70" cy="38" r="5" />
-                  <path class="signature-rule" d="M18 54h324" />
-                  <rect class="signature-soft" x="36" y="70" width="288" height="28" rx="14" />
-                  <circle class="signature-accent-line" cx="55" cy="84" r="7" />
-                  <path class="signature-accent-line" d="m60 89 7 7" />
-                  <rect class="signature-muted" x="80" y="80" width="98" height="8" rx="4" />
-                  <rect class="signature-window" x="36" y="116" width="78" height="72" rx="12" />
-                  <rect class="signature-soft" x="128" y="116" width="78" height="72" rx="12" />
-                  <rect class="signature-window" x="220" y="116" width="104" height="72" rx="12" />
-                  <circle class="signature-accent" cx="75" cy="142" r="11" />
-                  <path class="signature-rule" d="M54 170h42M146 136h42M146 154h30" />
-                  <path class="signature-accent-line" d="m238 168 18-18 18 7 29-27" />
-                  <circle class="signature-accent" cx="303" cy="130" r="5" />
-                </svg>
-                <div class="project-meta">
-                  <p class="project-type">실무 프로젝트</p>
-                  <h3>온통청년</h3>
-                  <p class="project-description">공공정보 플랫폼 운영·성능 개선</p>
-                </div>
-              </header>
-              <div class="experience-body">
-                <div class="result-note"><strong>3.5초 → 2.2초</strong><span>메인페이지 로딩 시간 약 37% 개선</span></div>
-                <p class="experience-lead">MSA·다중 서버 환경에서 성능 병목과 인증 장애를 분석하고, 일관된 로그인 상태를 유지하도록 개선했습니다.</p>
-                <ul class="work-list work-list-detailed">
-                  <li>
-                    <h4>메인페이지 로딩 시간 약 37% 개선</h4>
-                    <p>사용하지 않는 CSS·JavaScript와 불필요한 DB 조회를 줄인 뒤, 사용자 ID를 이름으로 변환하는 AOP가 메인페이지 요청에서도 60회 이상의 동기 HTTP 호출을 발생시키는 것을 확인했습니다. 메인페이지 API에서 해당 로직을 제외해 최대 로딩 시간을 3.5초에서 2.2초로 단축했습니다.</p>
-                  </li>
-                  <li>
-                    <h4>외부 인증 장애 대응과 서비스 연속성 확보</h4>
-                    <p>국가정보자원관리원 화재로 정부 인증 로그인이 중단되자 외부 API와 장애 범위를 파악하고, 영향이 확산되지 않도록 관련 기능을 비활성화했습니다. 기존 인증 로직을 검토해 임시 대체 로그인 경로의 설계·구현에 참여했으며, 장애 복구 후 데이터 안정화와 기능의 순차 복구를 지원했습니다.</p>
-                  </li>
-                  <li>
-                    <h4>Redis 기반 다중 서버 중복 로그인 차단</h4>
-                    <p>서버별 세션만으로 로그인 상태를 관리하던 초기 구현에서 요청이 다른 서버로 전달되면 중복 로그인을 차단하지 못했습니다. 약 2주간 인증 가이드·운영 로그·기존 코드를 분석한 뒤 Redis와 세션을 연계해 공통 로그인 상태를 검증하도록 개선했습니다. 어느 서버에서도 일관된 기준으로 중복 로그인을 차단할 수 있게 했습니다.</p>
-                  </li>
-                </ul>
-                <ul class="tech-tags" aria-label="온통청년 사용 기술">
-                  <li>Java</li><li>Spring</li><li>Redis</li><li>SQL</li><li>HTTP API</li><li>JavaScript</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="experience-card experience-movie" data-reveal>
-              <header class="experience-summary">
-                <div class="project-order">03</div>
-                <svg class="project-signature" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
-                  <rect class="signature-canvas" width="360" height="240" rx="18" />
-                  <rect class="signature-panel" x="18" y="18" width="324" height="204" rx="20" />
-                  <circle class="signature-accent" cx="38" cy="38" r="5" />
-                  <circle class="signature-soft" cx="54" cy="38" r="5" />
-                  <circle class="signature-muted" cx="70" cy="38" r="5" />
-                  <path class="signature-rule" d="M18 54h324" />
-                  <rect class="signature-soft" x="36" y="72" width="288" height="116" rx="14" />
-                  <rect class="signature-window" x="48" y="84" width="264" height="92" rx="10" />
-                  <rect class="signature-muted" x="57" y="89" width="16" height="8" rx="3" />
-                  <rect class="signature-muted" x="82" y="89" width="16" height="8" rx="3" />
-                  <rect class="signature-muted" x="107" y="89" width="16" height="8" rx="3" />
-                  <rect class="signature-muted" x="237" y="163" width="16" height="8" rx="3" />
-                  <rect class="signature-muted" x="262" y="163" width="16" height="8" rx="3" />
-                  <rect class="signature-muted" x="287" y="163" width="16" height="8" rx="3" />
-                  <circle class="signature-accent" cx="117" cy="133" r="29" />
-                  <circle class="signature-window" cx="117" cy="133" r="7" />
-                  <circle class="signature-window" cx="117" cy="115" r="5" />
-                  <circle class="signature-window" cx="101" cy="140" r="5" />
-                  <circle class="signature-window" cx="133" cy="140" r="5" />
-                  <path class="signature-accent-line" d="M147 145c24 0 34 14 53 14" />
-                  <ellipse class="signature-soft" cx="247" cy="117" rx="39" ry="10" />
-                  <path class="signature-accent-line" d="M208 117v28c0 6 17 10 39 10s39-4 39-10v-28" />
-                  <path class="signature-rule" d="M208 131c0 6 17 10 39 10s39-4 39-10" />
-                </svg>
-                <div class="project-meta">
-                  <p class="project-type">개인 팀 프로젝트 · 4인</p>
-                  <h3>영화의봄</h3>
-                  <p class="project-description">영화 데이터·커뮤니티 플랫폼</p>
-                  <span class="project-role">역할 · 팀장</span>
-                  <time datetime="2024-03">2024.03 — 2024.05</time>
-                </div>
-              </header>
-              <div class="experience-body">
-                <div class="result-note"><strong>약 20만 건</strong><span>영화·영화인 데이터 수집 및 자체 DB 구축</span></div>
-                <p class="experience-lead">팀장으로서 외부 데이터에 의존하던 흐름을 자체 데이터 파이프라인으로 바꿨습니다.</p>
-                <ul class="work-list">
-                  <li>KOBIS에서 영화 약 13만 건과 영화인 약 7만 건을 수집하고 TMDB 정보와 조합했습니다.</li>
-                  <li>데이터 수집·가공·저장 흐름을 설계하고, 측정 결과와 다이어그램으로 4인 팀의 기술 방향을 조율했습니다.</li>
-                  <li>관객 수 놀이터 게시판 CRUD, 검색 쿼리 개선, 관리자 AJAX 조회를 구현했습니다.</li>
-                  <li>Google 로그인과 회원 통계 기능을 구현해 회원·관리자 기능을 보완했습니다.</li>
-                </ul>
-                <ul class="tech-tags" aria-label="영화의봄 사용 기술">
-                  <li>Java</li><li>Spring</li><li>MyBatis</li><li>MariaDB</li><li>Gson</li><li>AJAX</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="experience-card experience-identity" data-reveal>
-              <header class="experience-summary">
-                <div class="project-order">04</div>
-                <svg class="project-signature" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
-                  <rect class="signature-canvas" width="360" height="240" rx="18" />
-                  <rect class="signature-panel" x="18" y="18" width="324" height="204" rx="20" />
-                  <circle class="signature-accent" cx="38" cy="38" r="5" />
-                  <circle class="signature-soft" cx="54" cy="38" r="5" />
-                  <circle class="signature-muted" cx="70" cy="38" r="5" />
-                  <path class="signature-rule" d="M18 54h324" />
-                  <rect class="signature-window" x="38" y="76" width="112" height="112" rx="14" />
-                  <circle class="signature-soft" cx="94" cy="105" r="17" />
-                  <path class="signature-rule" d="M59 139h70M59 157h52" />
-                  <rect class="signature-accent" x="58" y="169" width="72" height="9" rx="4.5" />
-                  <path class="signature-accent-line signature-dashed" d="M164 132h43" />
-                  <path class="signature-accent" d="m207 125 13 7-13 7z" />
-                  <path class="signature-accent" d="M267 73 306 88v35c0 31-17 52-39 63-22-11-39-32-39-63V88z" />
-                  <path class="signature-check" d="m249 128 13 13 25-30" />
-                  <circle class="signature-soft" cx="220" cy="132" r="7" />
-                  <circle class="signature-soft" cx="313" cy="132" r="7" />
-                </svg>
-                <div class="project-meta">
-                  <p class="project-type">실무 프로젝트</p>
-                  <h3>본인확인<wbr>지원포털</h3>
-                  <p class="project-description">외부 개발사 협업·서비스 연계 배포</p>
-                </div>
-              </header>
-              <div class="experience-body">
-                <p class="experience-lead">배포 산출물의 실행 조건을 검증하고, 기존 포털과 분리된 Spring Boot 애플리케이션을 연계·배포했습니다.</p>
-                <ul class="work-list work-list-detailed">
-                  <li>
-                    <h4>배포 산출물 검증과 외부 개발사 협업</h4>
-                    <p>배포 가이드와 전달받은 WAR의 패키징·실행 구조를 분석해 외부 개발사와 배포 방식을 구체화했습니다. 로컬 기동 테스트에서 log4jdbc 의존성 누락으로 DataSource 생성이 실패하는 문제를 발견하고, 오류 원인과 필요한 라이브러리를 정리해 수정된 산출물을 요청했습니다.</p>
-                  </li>
-                  <li>
-                    <h4>독립 Spring Boot 인스턴스로 배포 영향 분리</h4>
-                    <p>신규 개발지원센터가 기존 외장 Tomcat의 자원과 배포 주기에 종속되지 않도록 별도의 Spring Boot 프로세스로 구성했습니다. 시작·종료 스크립트와 PID 관리, 환경별 Profile·외부 설정을 적용하고 프로세스·포트·로그로 정상 기동을 검증해 독립적인 배포·재기동이 가능하도록 했습니다.</p>
-                  </li>
-                  <li>
-                    <h4>Apache 리버스 프록시로 서비스 경로 연계</h4>
-                    <p>신규 서비스 경로를 기존 mod_jk 매핑에서 제외하고, ProxyPass·ProxyPassReverse로 해당 요청만 Spring Boot에 전달했습니다. 나머지 요청은 기존 Tomcat으로 유지해 동일한 도메인에서 두 서비스를 연계하면서, 신규 서비스의 변경이 기존 포털에 미치는 영향을 줄였습니다.</p>
-                  </li>
-                </ul>
-                <ul class="tech-tags" aria-label="본인확인지원포털 사용 기술">
-                  <li>Java</li><li>Spring Boot</li><li>Apache</li><li>Tomcat</li><li>Linux</li><li>Shell</li><li>Reverse Proxy</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="container">
-          <div class="section-heading section-heading-row" data-reveal>
-            <div>
-              <p class="eyebrow">LEARNING LABS</p>
-              <h2 id="projects-title">실무의 궁금증을 독립된 실습으로 검증합니다</h2>
-            </div>
-            <p>업무 소스나 실제 사용자 데이터 없이, 궁금했던 문제를 일반화하고 합성 데이터로 다시 구현했습니다.</p>
-          </div>
-
-          <div class="project-grid">
-            <article class="project-card project-card-featured" data-reveal>
-              <div class="project-card-head"><span>01</span><em>API DESIGN</em></div>
-              <h3>HTTP Response Contract Lab</h3>
-              <p>Body-Code와 HTTP Status 계약이 호출자 분기와 로그, 관측성에 만드는 차이를 두 서버로 비교했습니다.</p>
-              <ul class="tech-tags"><li>Java</li><li>Spring Boot</li><li>HTTP</li></ul>
-              <a href="https://github.com/leeshan123/http-response-contract-lab" target="_blank" rel="noopener noreferrer" aria-label="HTTP Response Contract Lab 저장소 새 탭에서 보기">저장소 보기 <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project-card project-card-featured" data-reveal>
-              <div class="project-card-head"><span>02</span><em>ARCHITECTURE</em></div>
-              <h3>Excel Architecture Lab</h3>
-              <p>하드코딩된 Excel 업로드·다운로드에서 공통 처리 절차와 업무별 Schema·검증·저장 로직을 분리해 재사용 가능한 구조로 개선했습니다.</p>
-              <ul class="tech-tags"><li>Spring Boot</li><li>Apache POI</li><li>MyBatis</li></ul>
-              <a href="https://github.com/leeshan123/excel-architecture-lab" target="_blank" rel="noopener noreferrer" aria-label="Excel Architecture Lab 저장소 새 탭에서 보기">저장소 보기 <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project-card" data-reveal>
-              <div class="project-card-head"><span>03</span><em>INFRASTRUCTURE</em></div>
-              <h3>Client IP Infrastructure Lab</h3>
-              <p>Reverse Proxy 환경에서 전달 헤더를 어디까지 신뢰해야 하는지 Docker로 검증했습니다.</p>
-              <a href="https://github.com/leeshan123/client-ip-infrastructure-lab" target="_blank" rel="noopener noreferrer" aria-label="Client IP Infrastructure Lab 저장소 새 탭에서 보기">저장소 보기 <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project-card" data-reveal>
-              <div class="project-card-head"><span>04</span><em>HTTP</em></div>
-              <h3>HTTP Message Lab</h3>
-              <p>원시 HTTP/1.1 메시지를 Java 객체로 파싱하고 응답으로 조립하며 요청·응답 모델을 탐구했습니다.</p>
-              <a href="https://github.com/leeshan123/http-message-lab" target="_blank" rel="noopener noreferrer" aria-label="HTTP Message Lab 저장소 새 탭에서 보기">저장소 보기 <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project-card" data-reveal>
-              <div class="project-card-head"><span>05</span><em>DATA MODELING</em></div>
-              <h3>Hierarchical Menu Lab</h3>
-              <p>계층형 메뉴를 parentId, prefix, tree 모델로 구현해 조회와 변경의 장단점을 비교했습니다.</p>
-              <a href="https://github.com/leeshan123/hierarchical-menu-lab" target="_blank" rel="noopener noreferrer" aria-label="Hierarchical Menu Lab 저장소 새 탭에서 보기">저장소 보기 <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project-card" data-reveal>
-              <div class="project-card-head"><span>06</span><em>FRONTEND</em></div>
-              <h3>Frontend Basics Labs</h3>
-              <p>프레임워크 없이 시맨틱 HTML과 반응형 CSS로 정보 구조와 레이아웃 기본기를 실습했습니다.</p>
-              <a href="https://github.com/leeshan123/frontend-basics-labs" target="_blank" rel="noopener noreferrer" aria-label="Frontend Basics Labs 저장소 새 탭에서 보기">저장소 보기 <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section learning-section" id="learning" aria-labelledby="learning-title">
-        <div class="container learning-layout">
-          <div class="learning-intro" data-reveal>
-            <p class="eyebrow">LEARNING SYSTEM</p>
-            <h2 id="learning-title">모르는 것을 기록하고,<br>설명하고, 다시 만듭니다</h2>
-            <p>개념을 읽는 데서 끝내지 않고 문서화 → 발표와 토론 → 구현 검증으로 이어지는 학습 루틴을 유지하고 있습니다.</p>
-            <div class="learning-loop" aria-label="학습 과정">
-              <span>기록</span><i aria-hidden="true">→</i><span>설명</span><i aria-hidden="true">→</i><span>구현</span>
-            </div>
-          </div>
-
-          <div class="study-list" data-reveal>
-            <article>
-              <div class="study-meta"><span>3개월</span><time datetime="2025-03">2025.03 — 05</time></div>
-              <h3>운영체제 스터디</h3>
-              <p>주 1회 발표와 토론으로 프로세스, 메모리, 동시성을 서버 운영 관점과 연결했습니다.</p>
-            </article>
-            <article>
-              <div class="study-meta"><span>7개월</span><time datetime="2025-06">2025.06 — 12</time></div>
-              <h3>알고리즘 스터디</h3>
-              <p>Java 문제 풀이와 코드 리뷰로 복잡도, 가독성, 대안 로직을 비교했습니다.</p>
-            </article>
-            <article>
-              <div class="study-meta"><span>주 2장</span><time>진행 중</time></div>
-              <h3>HTTP 스터디와 구현 실습</h3>
-              <p>요청·응답 흐름을 발표하고 개념을 확인할 수 있는 코드를 직접 구현합니다.</p>
-            </article>
-            <article>
-              <div class="study-meta"><span>상시</span><time>지속 진행</time></div>
-              <h3>업무 기반 개인 학습</h3>
-              <p>궁금했던 동작을 업무 코드 없이 재현하고 로그와 예외 지점을 비교합니다.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section skills-section" id="skills" aria-labelledby="skills-title">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow">CAPABILITIES</p>
-            <h2 id="skills-title">사용해 본 기술입니다</h2>
-            <p>프로젝트와 학습 실습에서 직접 사용한 기술을 역할별로 정리했습니다.</p>
-          </div>
-          <div class="skill-groups">
-            <article data-reveal>
-              <h3><span>01</span>Backend</h3>
-              <ul><li>Java</li><li>Spring</li><li>Spring Boot</li></ul>
-            </article>
-            <article data-reveal>
-              <h3><span>02</span>Data</h3>
-              <ul><li>Oracle</li><li>MariaDB</li><li>SQL</li><li>Redis</li></ul>
-            </article>
-            <article data-reveal>
-              <h3><span>03</span>Frontend</h3>
-              <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Thymeleaf</li><li>JSP</li></ul>
-            </article>
-            <article data-reveal>
-              <h3><span>04</span>Infrastructure</h3>
-              <ul><li>Nginx</li><li>Tomcat</li><li>Reverse Proxy</li><li>Docker</li><li>GitHub Actions</li></ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact-section" aria-labelledby="contact-title">
-        <div class="container contact-layout" data-reveal>
-          <div>
-            <p class="eyebrow">CONTACT</p>
-            <h2 id="contact-title">더 궁금한 이야기가 있다면<br>편하게 연락해 주세요.</h2>
-          </div>
-          <div class="footer-contact">
-            <a href="mailto:leeshan123@Naver.com">leeshan123@Naver.com <span aria-hidden="true">↗</span></a>
-            <a href="https://leeshan.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="이승환의 티스토리 블로그 새 탭에서 보기">Blog <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer" aria-label="이승환의 GitHub 프로필 새 탭에서 보기">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>© <span id="year">2026</span> 이승환</span>
-        <p>공개 가능한 범위의 경험과 직접 만든 학습 코드로 구성했습니다.</p>
-        <a href="#about">맨 위로</a>
+          <details class="case-detail"><summary>유형별로 구성한 조회·이용 흐름 <span aria-hidden="true">+</span></summary><div class="detail-content"><ul><li><strong>캘린더:</strong> 이전·다음 달 이동과 일자별 상세 안내를 제공하고, 휴관일을 선택하면 해당 사유를 확인할 수 있도록 구성했습니다.</li><li><strong>정기·개인:</strong> 접수 상태(전체·접수중·마감)와 검색 범위(전체·제목·내용), 키워드로 조회하도록 구성했습니다.</li><li><strong>단체:</strong> 유아·초등·청소년/성인 대상별 분류와 검색을 제공하고, 신청내역 조회를 본인 인증 화면으로 연결했습니다.</li></ul><p>메인페이지의 유형별 바로가기와 목록 화면을 연결해 일정 확인과 교육 정보 탐색을 시작할 수 있도록 했습니다.</p></div></details>
+        </article>
       </div>
-    </footer>
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <section class="section section-tinted" id="experience" aria-labelledby="experience-title">
+      <div class="container"><div class="section-heading"><div><p class="eyebrow">DEVELOPMENT &amp; OPERATIONS</p><h2 id="experience-title">개발 이후의 운영까지.</h2></div><p>서비스의 가용성, 데이터 무결성, <br>외부 의존성과 배포 영향을 함께 살폈습니다.</p></div>
+        <div class="experience-grid">
+          <article class="experience-card" id="experience-anseong"><div class="experience-heading"><span class="work-type">실무</span><span class="experience-code">01</span></div><h3>안성시청 포털</h3><p class="experience-subtitle">다중 WAS · 장애 분석 · 데이터·보안</p><ul class="experience-points"><li><strong>외부 API 대기와 자원 정리</strong><p>일부 요청이 18시간 이상 실행 상태로 남는 현상을 분석해 연결 5초·읽기 15초 타임아웃과 예외 시 자원 해제를 적용했습니다. 반영 후 1주간 동일한 장기 실행·누적이 재발하지 않았습니다.</p></li><li><strong>기존 데이터를 보존하는 변경</strong><p>Excel 업로드 시 전체 삭제·재등록하던 방식을 변경 항목만 반영하도록 개선해 시설 사진과 기존 데이터를 보존했습니다.</p></li></ul><details class="compact-detail"><summary>인증·DB·네트워크·보안 대응 더 보기 <span aria-hidden="true">+</span></summary><div><p>인증 연계에서는 WAS별 설정·프로세스·로그를 비교하고, 외부 인증 서버 전환을 지원했습니다. DB 인스턴스가 반복 중단된 장애에서는 OS 로그로 물리 메모리 문제를 좁힌 뒤 인프라팀에 이관했습니다.</p><p>외부 뉴스 API 오류를 WAS 내부 DNS 해석 불일치로 특정해 조치 근거를 전달했습니다. 게시판은 일반 텍스트와 웹 에디터의 특성을 구분해 정상 서식을 유지하면서 XSS 취약점을 개선했습니다.</p></div></details><ul class="tags"><li>Java · Spring/eGovFrame</li><li>Oracle</li><li>Resin</li><li>Linux</li><li>Jennifer</li></ul></article>
+          <article class="experience-card"><div class="experience-heading"><span class="work-type">실무</span><span class="experience-code">02</span></div><h3>온통청년</h3><p class="experience-subtitle">MSA · 인증 연계 · 로그인 상태 관리</p><ul class="experience-points"><li><strong>다중 서버의 일관된 로그인 검증</strong><p>서버마다 상태를 확인하던 초기 구현의 한계를 분석했습니다. Redis에 활성 로그인 상태를 저장하고 모든 서버가 공통 기준으로 조회·검증하도록 개선해 중복 로그인을 차단했습니다.</p></li><li><strong>외부 인증 장애의 영향 관리</strong><p>정부 인증 서비스 중단 시 외부 API와 영향 범위를 파악하고, 임시 대체 로그인 경로의 설계·구현에 참여했습니다. 복구 후 데이터 안정화와 기능의 순차 복구를 지원했습니다.</p></li></ul><p class="collaboration-note">기획자·PM에게 요청 흐름과 시스템 부하를 다이어그램과 비유로 설명하고 구현 방향을 조율했습니다.</p><ul class="tags"><li>Java · Spring</li><li>Redis</li><li>HTTP API</li><li>SQL</li></ul></article>
+          <article class="experience-card"><div class="experience-heading"><span class="work-type">실무</span><span class="experience-code">03</span></div><h3>본인확인지원포털</h3><p class="experience-subtitle">외부 개발사 협업 · 독립 배포 · 경로 연계</p><ul class="experience-points"><li><strong>배포 산출물의 실행 조건 검증</strong><p>WAR의 패키징·실행 구조를 분석하고 로컬 기동에서 의존성 누락을 발견했습니다. 오류와 필요한 라이브러리를 정리해 외부 개발사에 수정 산출물을 요청했습니다.</p></li><li><strong>기존 서비스와 실행 환경 분리</strong><p>독립 Spring Boot 프로세스와 시작·종료 스크립트, 외부 설정을 구성했습니다. Apache의 리버스 프록시로 신규 경로를 연결해 기존 Tomcat과 배포·재기동 영향을 분리했습니다.</p></li></ul><p class="collaboration-note">배포 이후 프로세스·포트·애플리케이션 및 접속 로그로 기동과 연결을 확인했습니다.</p><ul class="tags"><li>Spring Boot</li><li>Apache</li><li>Tomcat</li><li>Linux · Shell</li><li>Reverse Proxy</li></ul></article>
+          <article class="experience-card" id="experience-movie"><div class="experience-heading"><span class="work-type work-type-personal">개인 팀 프로젝트 · 4인</span><span class="experience-code">04</span></div><h3>영화의 봄</h3><p class="experience-subtitle">팀장 · 데이터 수집·통합 · 기능 개발 <span class="project-date">2024.03–05</span></p><ul class="experience-points"><li><strong>약 20만 건의 자체 데이터베이스</strong><p>KOBIS에서 영화 약 13만 건과 영화인 약 7만 건을 수집하고, 팀원과 협업해 TMDB 정보와 통합했습니다. JSON 파싱·가공부터 MyBatis를 통한 DB 저장까지 수행했습니다.</p></li><li><strong>측정 결과로 기술적 합의 도출</strong><p>실시간 외부 API 연쇄 호출에서 3초 이상의 지연을 확인했습니다. 자체 DB 조회 방식을 제안하고, 측정 결과와 데이터 처리 다이어그램으로 팀의 기술 방향을 조율했습니다.</p></li></ul><p class="collaboration-note">게시판 CRUD, 검색 쿼리 개선, 관리자 AJAX 조회, Google 로그인과 회원 통계도 구현했습니다.</p><ul class="tags"><li>Java · Spring</li><li>MyBatis</li><li>MariaDB</li><li>Gson</li><li>AJAX</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="projects" aria-labelledby="labs-title">
+      <div class="section-heading"><div><p class="eyebrow">INDEPENDENT LEARNING LABS</p><h2 id="labs-title">실무에서 생긴 질문을, <br>독립된 실험으로 검증합니다.</h2></div><p>업무 코드와 실제 사용자 데이터 없이 <br>문제를 일반화해 코드·로그·테스트로 확인했습니다.</p></div>
+      <div class="lab-grid">
+        <article class="lab-card"><div class="lab-meta"><span>01 / API CONTRACT</span><span>학습 실험</span></div><h3>HTTP Response <br>Contract Lab</h3><p class="lab-question">HTTP 상태와 본문 코드는 <br>어떤 책임을 나눠야 할까?</p><p>두 Spring Boot 서비스에서 응답 계약을 비교하고, 오류 판단과 traceId 전달을 테스트했습니다.</p><p class="lab-verification"><strong>검증</strong> 동일한 성공·실패 시나리오에서 Consumer의 오류 분류와 traceId 유지 확인</p><ul class="tags"><li>Java · Spring Boot</li><li>HTTP</li></ul><a class="inline-link" href="https://github.com/leeshan123/http-response-contract-lab" target="_blank" rel="noopener noreferrer">코드와 검증 기록 <span aria-hidden="true">↗</span><span class="sr-only"> · HTTP Response Contract Lab 새 탭</span></a></article>
+        <article class="lab-card"><div class="lab-meta"><span>02 / DATA PROCESSING</span><span>학습 실험</span></div><h3>Excel <br>Architecture Lab</h3><p class="lab-question">공통 처리와 업무별 검증·저장을 <br>어떻게 분리할까?</p><p>같은 Excel 입력으로 위치 기반 처리와 Schema 기반 구조를 비교했습니다.</p><p class="lab-verification"><strong>검증</strong> 헤더 매핑·입력 오류·배치 저장 실패 시 앞선 저장까지 전체 롤백 확인</p><ul class="tags"><li>Spring Boot · MyBatis</li><li>Apache POI · H2</li></ul><a class="inline-link" href="https://github.com/leeshan123/excel-architecture-lab" target="_blank" rel="noopener noreferrer">코드와 검증 기록 <span aria-hidden="true">↗</span><span class="sr-only"> · Excel Architecture Lab 새 탭</span></a></article>
+        <article class="lab-card"><div class="lab-meta"><span>03 / TRUST BOUNDARY</span><span>학습 실험</span></div><h3>Trusted Proxy <br>Client IP Lab</h3><p class="lab-question">프록시가 전달한 클라이언트 IP를 <br>어디까지 신뢰할까?</p><p>Nginx·Tomcat·Docker 환경에서 전달 헤더의 신뢰 경계를 구성하고 비교했습니다.</p><p class="lab-verification"><strong>검증</strong> 위조한 X-Forwarded-For가 애플리케이션의 클라이언트 IP에 반영되지 않는지 확인</p><ul class="tags"><li>Nginx · Tomcat</li><li>Docker · HTTP</li></ul><a class="inline-link" href="https://github.com/leeshan123/client-ip-infrastructure-lab" target="_blank" rel="noopener noreferrer">코드와 검증 기록 <span aria-hidden="true">↗</span><span class="sr-only"> · Trusted Proxy Client IP Lab 새 탭</span></a></article>
+      </div>
+      <div class="lab-footnote"><p><strong>AI 활용과 검증</strong> AI로 비교 시나리오·예외 조건·문서 구조를 구체화하고, 코드 실행·로그 확인·테스트·오류 수정과 최종 판단은 직접 수행합니다.</p><a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer">다른 학습 저장소 보기 <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a></div>
+    </section>
+
+    <section class="section section-tinted" id="skills" aria-labelledby="skills-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">TOOLKIT &amp; LEARNING</p><h2 id="skills-title">기술은 사용한 맥락과 함께.</h2></div><p>실무에서 다룬 기술과 <br>개인 실험의 범위를 구분했습니다.</p></div>
+      <div class="toolkit-grid"><div class="toolkit-main"><h3>실무 개발·운영</h3><dl class="toolkit-list"><div><dt>Backend</dt><dd><strong>Java · Spring · Spring Boot · eGovFrame</strong><span>웹 기능 개발, 외부 연계, 요청·예외 처리, 독립 애플리케이션 배포</span></dd></div><div><dt>Data</dt><dd><strong>Oracle · MyBatis · SQL · Redis</strong><span>조회 분석, 데이터 변경·보존, 다중 서버 로그인 상태 검증</span></dd></div><div><dt>Operations</dt><dd><strong>Apache · Tomcat · Resin · Linux · Jennifer</strong><span>경로 라우팅, 로그·프로세스·스레드 분석, 장애 범위 확인</span></dd></div><div><dt>Web</dt><dd><strong>JavaScript · JSP · HTML · CSS</strong><span>사용자·관리자 화면, 요청 실패 정보 수집, 웹 보안 개선</span></dd></div></dl></div><aside class="toolkit-side"><h3>프로젝트·독립 실험</h3><p><strong>팀 프로젝트</strong> <br>MariaDB · Gson · Thymeleaf · Vue.js</p><p><strong>학습 실험</strong> <br>Nginx · Docker · H2 · Apache POI <br>HTTP 계약 · 프록시 신뢰 경계 · 트랜잭션</p><p class="scope-note">학습 환경에서 확인한 동작과 실무 적용 경험을 구분해 설명합니다.</p></aside></div>
+      <div class="learning-row" id="learning"><h3>학습을 이어가는 방식</h3><div><span>CS STUDY</span><p>운영체제·알고리즘 스터디에서 개념을 발표하고 Java 코드와 대안 풀이를 리뷰했습니다.</p></div><div><span>HTTP &amp; PRACTICE</span><p>HTTP 스터디와 독립 실습으로 요청·응답 흐름을 재현하고, 예상과 실제 동작의 차이를 기록합니다.</p></div></div>
+    </div></section>
+
+    <section class="contact-section container" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">LET’S TALK</p><h2 id="contact-title">함께 만들 서비스와 <br>해결할 문제를 기다립니다.</h2><p>Java·Spring 백엔드 개발 · 시스템 운영 · 플랫폼 개발</p></div><div class="contact-actions"><a class="contact-email" href="mailto:leeshan123@Naver.com">leeshan123@Naver.com <span aria-hidden="true">↗</span></a><div class="contact-secondary"><a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a><a href="https://leeshan.tistory.com/" target="_blank" rel="noopener noreferrer">기술 블로그 <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a><button type="button" class="text-button print-button" data-print>PDF로 저장 / 인쇄 <span aria-hidden="true">↗</span></button></div></div></section>
+    <p class="print-only print-source">온라인 포트폴리오: https://leeshan123.github.io/profile/ · GitHub: https://github.com/leeshan123 · 연락: leeshan123@Naver.com</p>
+  </main>
+  <footer class="site-footer container"><span>© <span id="year">2026</span> 이승환</span><p>업무 코드는 저작권·보안 의무에 따라 공개하지 않으며, 공개 가능한 경험과 독립 학습 자료를 소개합니다.</p><a href="#about">맨 위로 <span aria-hidden="true">↑</span></a></footer>
+</body>
 </html>

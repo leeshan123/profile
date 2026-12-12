@@ -1,78 +1,63 @@
-const header = document.querySelector(".site-header");
+"use strict";
+
+// Content and native disclosure controls remain available without JavaScript.
+const siteHeader = document.querySelector(".site-header");
 const year = document.querySelector("#year");
-const revealTargets = document.querySelectorAll("[data-reveal]");
-const navLinks = [...document.querySelectorAll(".nav a[href^='#']")];
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (year) year.textContent = String(new Date().getFullYear());
 
-revealTargets.forEach((target) => {
-  const rect = target.getBoundingClientRect();
-  if (rect.top < window.innerHeight && rect.bottom > 0) {
-    target.classList.add("is-visible");
+const navItems = [...document.querySelectorAll(".nav a[href^='#']")]
+  .map((link) => ({ link, target: document.querySelector(link.getAttribute("href")) }))
+  .filter(({ target }) => target);
+
+let scrollFramePending = false;
+function updateNavigation() {
+  const guide = (siteHeader?.offsetHeight || 0) + window.innerHeight * 0.22;
+  let current = null;
+  for (const item of navItems) {
+    if (item.target.getBoundingClientRect().top <= guide) current = item;
   }
-});
-
-document.documentElement.classList.add("reveal-ready");
-
-if (year) {
-  year.textContent = String(new Date().getFullYear());
+  for (const item of navItems) {
+    if (item === current) item.link.setAttribute("aria-current", "location");
+    else item.link.removeAttribute("aria-current");
+  }
+  if (siteHeader) siteHeader.dataset.scrolled = String(window.scrollY > 16);
+  scrollFramePending = false;
 }
+function queueNavigationUpdate() {
+  if (scrollFramePending) return;
+  scrollFramePending = true;
+  window.requestAnimationFrame(updateNavigation);
+}
+window.addEventListener("scroll", queueNavigationUpdate, { passive: true });
+window.addEventListener("resize", queueNavigationUpdate);
+updateNavigation();
 
-const updateHeader = () => {
-  if (header) {
-    header.dataset.elevated = String(window.scrollY > 8);
-  }
-};
-
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
-if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
-  revealTargets.forEach((target) => target.classList.add("is-visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: "0px 0px -8%", threshold: 0.08 }
-  );
-
-  revealTargets.forEach((target) => {
-    if (!target.classList.contains("is-visible")) {
-      revealObserver.observe(target);
-    }
+// Preserve the reader's disclosure state while including every case in print.
+let disclosureStates = null;
+function prepareForPrint() {
+  if (disclosureStates !== null) return;
+  disclosureStates = [...document.querySelectorAll("details")]
+    .map((element) => ({ element, wasOpen: element.open }));
+  disclosureStates.forEach(({ element }) => { element.open = true; });
+}
+function restoreAfterPrint() {
+  if (disclosureStates === null) return;
+  disclosureStates.forEach(({ element, wasOpen }) => { element.open = wasOpen; });
+  disclosureStates = null;
+  queueNavigationUpdate();
+}
+window.addEventListener("beforeprint", prepareForPrint);
+window.addEventListener("afterprint", restoreAfterPrint);
+document.querySelectorAll("[data-print]").forEach((button) => {
+  button.addEventListener("click", () => {
+    prepareForPrint();
+    window.print();
   });
-}
-
-const sectionLinks = navLinks
-  .map((link) => {
-    const id = link.getAttribute("href")?.slice(1);
-    const section = id ? document.getElementById(id) : null;
-    return section ? { link, section } : null;
-  })
-  .filter(Boolean);
-
-if ("IntersectionObserver" in window && sectionLinks.length > 0) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visibleEntry = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-      if (!visibleEntry) {
-        return;
-      }
-
-      navLinks.forEach((link) => link.removeAttribute("aria-current"));
-      const current = sectionLinks.find(({ section }) => section === visibleEntry.target);
-      current?.link.setAttribute("aria-current", "location");
-    },
-    { rootMargin: "-28% 0px -58%", threshold: [0, 0.05, 0.2] }
-  );
-
-  sectionLinks.forEach(({ section }) => sectionObserver.observe(section));
+});
+const printMedia = window.matchMedia("print");
+if (typeof printMedia.addEventListener === "function") {
+  printMedia.addEventListener("change", (event) => {
+    if (event.matches) prepareForPrint();
+    else restoreAfterPrint();
+  });
 }

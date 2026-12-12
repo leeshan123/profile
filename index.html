@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://leeshan123.github.io/profile/">
   <link rel="canonical" href="https://leeshan123.github.io/profile/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261212">
+  <link rel="stylesheet" href="styles.css?v=20261212-2">
   <title>이승환 | Java·Spring 백엔드 개발자</title>
   <script src="script.js?v=20261212" defer></script>
 </head>
@@ -36,7 +36,10 @@
         <h1 id="hero-title">서비스를 만들고, <br>운영의 문제를 <br><em>끝까지 추적합니다.</em></h1>
         <p class="hero-description">Java·Spring 기반 서비스를 개발하고, <br class="desktop-break"> MSA·다중 서버·외부 연계 환경에서 <br class="desktop-break"> 코드부터 DB·WAS·네트워크까지 원인을 확인합니다.</p>
         <div class="hero-actions"><a class="button button-primary" href="#case-studies">대표 사례 살펴보기 <span aria-hidden="true">↓</span></a><a class="button button-text" href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a></div>
-        <a class="hero-email" href="mailto:leeshan123@Naver.com">leeshan123@Naver.com <span aria-hidden="true">↗</span></a>
+        <div class="hero-contacts">
+          <a class="hero-contact-link" href="mailto:leeshan123@Naver.com">leeshan123@Naver.com <span aria-hidden="true">↗</span></a>
+          <a class="hero-contact-link" href="https://leeshan.tistory.com/" target="_blank" rel="noopener noreferrer"><span class="sr-only">기술 블로그: </span>leeshan.tistory.com <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a>
+        </div>
       </div>
       <aside class="approach-panel" aria-labelledby="approach-title">
         <div class="panel-topline"><span>HOW I WORK</span><span class="panel-symbol" aria-hidden="true">↳</span></div>
@@ -59,12 +62,12 @@
     </section>
 
     <section class="section container" id="case-studies" aria-labelledby="cases-title">
-      <div class="section-heading"><div><p class="eyebrow">SELECTED CASE STUDIES</p><h2 id="cases-title">문제와 해결을, <br>구체적인 근거로.</h2></div><p>직접 맡은 일과 판단 과정, <br>확인한 결과를 중심으로 정리했습니다.</p></div>
+      <div class="section-heading"><h2 id="cases-title">문제를 근거로 해결하다.</h2></div>
       <div class="case-list">
         <article class="case-card" id="case-performance" aria-labelledby="performance-title">
           <header class="case-top"><span class="case-number">01 / PERFORMANCE</span><span class="case-context">온통청년 <span>실무</span></span></header>
           <div class="case-layout">
-            <div class="case-story"><h3 id="performance-title">메인페이지 로딩을 <br>3.5초에서 2.2초로.</h3><p class="case-intro">화면 리소스부터 서비스 간 HTTP 호출까지, <br class="desktop-break"> 전체 요청 흐름에서 병목을 찾았습니다.</p>
+            <div class="case-story"><h3 id="performance-title">로딩 시간 약 37% 단축</h3><p class="case-intro">화면 리소스부터 서비스 간 HTTP 호출까지, <br class="desktop-break"> 전체 요청 흐름에서 병목을 찾았습니다.</p>
               <dl class="case-facts"><div><dt>문제</dt><dd>메인페이지 개편 이후 최대 3.5초의 로딩 지연이 발생했습니다.</dd></div><div><dt>판단과 조치</dt><dd>불필요한 CSS·JavaScript와 DB 조회를 정리한 뒤, 사용자 ID를 이름으로 바꾸는 AOP에서 60회 이상의 동기 HTTP 호출이 발생하는 것을 확인했습니다. 메인페이지 API에서 해당 변환을 제외했습니다.</dd></div><div><dt>확인한 결과</dt><dd>메인페이지 최대 로딩 시간을 <strong>3.5초에서 2.2초로 약 37% 단축</strong>했습니다.</dd></div></dl>
               <ul class="tags" aria-label="관련 기술"><li>Java · Spring</li><li>MSA</li><li>AOP</li><li>HTTP</li><li>SQL</li></ul>
             </div>
@@ -76,7 +79,7 @@
         <article class="case-card" id="case-diagnostics" aria-labelledby="diagnostics-title">
           <header class="case-top"><span class="case-number">02 / TROUBLESHOOTING</span><span class="case-context">안성시청 · 카드수수료 지원 사업 <span>실무</span></span></header>
           <div class="case-layout">
-            <div class="case-story"><h3 id="diagnostics-title">서버 로그에 남지 않던 <br>신청 실패를 추적하다.</h3><p class="case-intro">화면의 실패 정보를 수집하는 진단 경로를 만들고, <br class="desktop-break"> 403 응답을 근거로 인프라팀과 해결했습니다.</p>
+            <div class="case-story"><h3 id="diagnostics-title">신청 실패 원인 추적</h3><p class="case-intro">화면의 실패 정보를 수집하는 진단 경로를 만들고, <br class="desktop-break"> 403 응답을 근거로 인프라팀과 해결했습니다.</p>
               <dl class="case-facts"><div><dt>문제</dt><dd>일부 신청은 저장됐지만 간헐적으로 제출에 실패했습니다. 로컬에서 재현되지 않았고, 기존 운영 로그에서도 원인을 찾기 어려웠습니다.</dd></div><div><dt>판단과 조치</dt><dd>서비스·컨트롤러 진입 로그와 웹 서버의 GET·POST 기록을 대조했습니다. 화면단의 요청 실패 정보를 별도 진단용 컨트롤러에 기록하도록 구현해 <strong>HTTP 403 응답</strong>을 확보했습니다.</dd></div><div><dt>확인한 결과</dt><dd>문제 경로와 근거를 인프라팀에 전달해 <strong>신청 기능을 정상화</strong>했습니다. 이 진단 경험을 환경교육센터의 유사한 신청 오류에도 적용해 해결했습니다.</dd></div></dl>
               <ul class="tags" aria-label="핵심 역량"><li>요청 경로 분석</li><li>진단 로그 구현</li><li>HTTP 403</li><li>인프라 협업</li></ul>
             </div>
@@ -88,7 +91,7 @@
         <article class="case-card" id="case-ecoedu" aria-labelledby="ecoedu-title">
           <header class="case-top"><span class="case-number">03 / SERVICE DEVELOPMENT</span><span class="case-context">안성시청 · 안성환경교육센터 <span>실무</span></span></header>
           <div class="case-layout">
-            <div class="case-story"><h3 id="ecoedu-title">일정 확인과 프로그램 탐색을 <br>연결한 서비스 재구축.</h3><p class="case-intro">캘린더와 정기·개인·단체 프로그램 기능을 개발하고, <br class="desktop-break"> 이용 목적에 맞는 조회 경로를 구성했습니다.</p>
+            <div class="case-story"><h3 id="ecoedu-title">환경교육센터 재구축</h3><p class="case-intro">캘린더와 정기·개인·단체 프로그램 기능을 개발하고, <br class="desktop-break"> 이용 목적에 맞는 조회 경로를 구성했습니다.</p>
               <dl class="case-facts"><div><dt>맡은 일</dt><dd>안성환경교육센터 홈페이지의 캘린더와 정기·개인·단체 프로그램 기능 재구축을 수행했습니다.</dd></div><div><dt>구현 내용</dt><dd>월 이동·날짜별 안내·휴관일 표시, 접수 상태와 제목·내용 검색, 단체 대상별 분류와 신청내역 조회의 본인 인증 진입 경로를 구성했습니다.</dd></div><div><dt>제공한 기능</dt><dd>이용자가 <strong>월별 일정과 교육 유형에 따라 프로그램을 탐색</strong>할 수 있게 했습니다. 운영 중 발생한 유사 신청 오류에도 앞선 장애 진단 경험을 적용했습니다.</dd></div></dl>
               <a class="inline-link" href="https://www.anseong.go.kr/deptPortal/ecoedu/main.do" target="_blank" rel="noopener noreferrer">운영 서비스 보기 <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a>
             </div>
@@ -100,7 +103,7 @@
     </section>
 
     <section class="section section-tinted" id="experience" aria-labelledby="experience-title">
-      <div class="container"><div class="section-heading"><div><p class="eyebrow">DEVELOPMENT &amp; OPERATIONS</p><h2 id="experience-title">개발 이후의 운영까지.</h2></div><p>서비스의 가용성, 데이터 무결성, <br>외부 의존성과 배포 영향을 함께 살폈습니다.</p></div>
+      <div class="container"><div class="section-heading"><h2 id="experience-title">프로젝트 경험</h2></div>
         <div class="experience-grid">
           <article class="experience-card" id="experience-anseong"><div class="experience-heading"><span class="work-type">실무</span><span class="experience-code">01</span></div><h3>안성시청 포털</h3><p class="experience-subtitle">다중 WAS · 장애 분석 · 데이터·보안</p><ul class="experience-points"><li><strong>외부 API 대기와 자원 정리</strong><p>일부 요청이 18시간 이상 실행 상태로 남는 현상을 분석해 연결 5초·읽기 15초 타임아웃과 예외 시 자원 해제를 적용했습니다. 반영 후 1주간 동일한 장기 실행·누적이 재발하지 않았습니다.</p></li><li><strong>기존 데이터를 보존하는 변경</strong><p>Excel 업로드 시 전체 삭제·재등록하던 방식을 변경 항목만 반영하도록 개선해 시설 사진과 기존 데이터를 보존했습니다.</p></li></ul><details class="compact-detail"><summary>인증·DB·네트워크·보안 대응 더 보기 <span aria-hidden="true">+</span></summary><div><p>인증 연계에서는 WAS별 설정·프로세스·로그를 비교하고, 외부 인증 서버 전환을 지원했습니다. DB 인스턴스가 반복 중단된 장애에서는 OS 로그로 물리 메모리 문제를 좁힌 뒤 인프라팀에 이관했습니다.</p><p>외부 뉴스 API 오류를 WAS 내부 DNS 해석 불일치로 특정해 조치 근거를 전달했습니다. 게시판은 일반 텍스트와 웹 에디터의 특성을 구분해 정상 서식을 유지하면서 XSS 취약점을 개선했습니다.</p></div></details><ul class="tags"><li>Java · Spring/eGovFrame</li><li>Oracle</li><li>Resin</li><li>Linux</li><li>Jennifer</li></ul></article>
           <article class="experience-card"><div class="experience-heading"><span class="work-type">실무</span><span class="experience-code">02</span></div><h3>온통청년</h3><p class="experience-subtitle">MSA · 인증 연계 · 로그인 상태 관리</p><ul class="experience-points"><li><strong>다중 서버의 일관된 로그인 검증</strong><p>서버마다 상태를 확인하던 초기 구현의 한계를 분석했습니다. Redis에 활성 로그인 상태를 저장하고 모든 서버가 공통 기준으로 조회·검증하도록 개선해 중복 로그인을 차단했습니다.</p></li><li><strong>외부 인증 장애의 영향 관리</strong><p>정부 인증 서비스 중단 시 외부 API와 영향 범위를 파악하고, 임시 대체 로그인 경로의 설계·구현에 참여했습니다. 복구 후 데이터 안정화와 기능의 순차 복구를 지원했습니다.</p></li></ul><p class="collaboration-note">기획자·PM에게 요청 흐름과 시스템 부하를 다이어그램과 비유로 설명하고 구현 방향을 조율했습니다.</p><ul class="tags"><li>Java · Spring</li><li>Redis</li><li>HTTP API</li><li>SQL</li></ul></article>
@@ -111,7 +114,7 @@
     </section>
 
     <section class="section container" id="projects" aria-labelledby="labs-title">
-      <div class="section-heading"><div><p class="eyebrow">INDEPENDENT LEARNING LABS</p><h2 id="labs-title">실무에서 생긴 질문을, <br>독립된 실험으로 검증합니다.</h2></div><p>업무 코드와 실제 사용자 데이터 없이 <br>문제를 일반화해 코드·로그·테스트로 확인했습니다.</p></div>
+      <div class="section-heading"><h2 id="labs-title">실무의 궁금증을 AI와 함께 공부하다.</h2></div>
       <div class="lab-grid">
         <article class="lab-card"><div class="lab-meta"><span>01 / API CONTRACT</span><span>학습 실험</span></div><h3>HTTP Response <br>Contract Lab</h3><p class="lab-question">HTTP 상태와 본문 코드는 <br>어떤 책임을 나눠야 할까?</p><p>두 Spring Boot 서비스에서 응답 계약을 비교하고, 오류 판단과 traceId 전달을 테스트했습니다.</p><p class="lab-verification"><strong>검증</strong> 동일한 성공·실패 시나리오에서 Consumer의 오류 분류와 traceId 유지 확인</p><ul class="tags"><li>Java · Spring Boot</li><li>HTTP</li></ul><a class="inline-link" href="https://github.com/leeshan123/http-response-contract-lab" target="_blank" rel="noopener noreferrer">코드와 검증 기록 <span aria-hidden="true">↗</span><span class="sr-only"> · HTTP Response Contract Lab 새 탭</span></a></article>
         <article class="lab-card"><div class="lab-meta"><span>02 / DATA PROCESSING</span><span>학습 실험</span></div><h3>Excel <br>Architecture Lab</h3><p class="lab-question">공통 처리와 업무별 검증·저장을 <br>어떻게 분리할까?</p><p>같은 Excel 입력으로 위치 기반 처리와 Schema 기반 구조를 비교했습니다.</p><p class="lab-verification"><strong>검증</strong> 헤더 매핑·입력 오류·배치 저장 실패 시 앞선 저장까지 전체 롤백 확인</p><ul class="tags"><li>Spring Boot · MyBatis</li><li>Apache POI · H2</li></ul><a class="inline-link" href="https://github.com/leeshan123/excel-architecture-lab" target="_blank" rel="noopener noreferrer">코드와 검증 기록 <span aria-hidden="true">↗</span><span class="sr-only"> · Excel Architecture Lab 새 탭</span></a></article>
@@ -120,7 +123,7 @@
       <div class="lab-footnote"><p><strong>AI 활용과 검증</strong> AI로 비교 시나리오·예외 조건·문서 구조를 구체화하고, 코드 실행·로그 확인·테스트·오류 수정과 최종 판단은 직접 수행합니다.</p><a href="https://github.com/leeshan123" target="_blank" rel="noopener noreferrer">다른 학습 저장소 보기 <span aria-hidden="true">↗</span><span class="sr-only"> 새 탭</span></a></div>
     </section>
 
-    <section class="section section-tinted" id="skills" aria-labelledby="skills-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">TOOLKIT &amp; LEARNING</p><h2 id="skills-title">기술은 사용한 맥락과 함께.</h2></div><p>실무에서 다룬 기술과 <br>개인 실험의 범위를 구분했습니다.</p></div>
+    <section class="section section-tinted" id="skills" aria-labelledby="skills-title"><div class="container"><div class="section-heading"><h2 id="skills-title">기술스택</h2></div>
       <div class="toolkit-grid"><div class="toolkit-main"><h3>실무 개발·운영</h3><dl class="toolkit-list"><div><dt>Backend</dt><dd><strong>Java · Spring · Spring Boot · eGovFrame</strong><span>웹 기능 개발, 외부 연계, 요청·예외 처리, 독립 애플리케이션 배포</span></dd></div><div><dt>Data</dt><dd><strong>Oracle · MyBatis · SQL · Redis</strong><span>조회 분석, 데이터 변경·보존, 다중 서버 로그인 상태 검증</span></dd></div><div><dt>Operations</dt><dd><strong>Apache · Tomcat · Resin · Linux · Jennifer</strong><span>경로 라우팅, 로그·프로세스·스레드 분석, 장애 범위 확인</span></dd></div><div><dt>Web</dt><dd><strong>JavaScript · JSP · HTML · CSS</strong><span>사용자·관리자 화면, 요청 실패 정보 수집, 웹 보안 개선</span></dd></div></dl></div><aside class="toolkit-side"><h3>프로젝트·독립 실험</h3><p><strong>팀 프로젝트</strong> <br>MariaDB · Gson · Thymeleaf · Vue.js</p><p><strong>학습 실험</strong> <br>Nginx · Docker · H2 · Apache POI <br>HTTP 계약 · 프록시 신뢰 경계 · 트랜잭션</p><p class="scope-note">학습 환경에서 확인한 동작과 실무 적용 경험을 구분해 설명합니다.</p></aside></div>
       <div class="learning-row" id="learning"><h3>학습을 이어가는 방식</h3><div><span>CS STUDY</span><p>운영체제·알고리즘 스터디에서 개념을 발표하고 Java 코드와 대안 풀이를 리뷰했습니다.</p></div><div><span>HTTP &amp; PRACTICE</span><p>HTTP 스터디와 독립 실습으로 요청·응답 흐름을 재현하고, 예상과 실제 동작의 차이를 기록합니다.</p></div></div>
     </div></section>
